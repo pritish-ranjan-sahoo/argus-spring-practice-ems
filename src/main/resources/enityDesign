@@ -1,0 +1,46 @@
++-------------------+
+|       User        |
++-------------------+
+| PK userId         |
+| name              |
+| email             |
+| password          |
+| fk currDept       |  - M:1
+| list<roles>       |
+| created at        |
++-------------------+
+
++---------------------------------------+
+|   HR_Employee                         |
++---------------------------------------+
+| PK hrId(map userId)                   | -1:1
+| FK hiresForDepartment(List of deptIds)| -1:M
+
++----------------------+
+|   Tech_Employee      |
++----------------------+
+| PK techId(map userId)| - 1:1
+| list<skills>         |
+| FK list<project ids> | -M:M
+
+
++-------------------+
+|    Department     |
++-------------------+
+| PK deptId         |
+| deptName          |
+| deptDesc          |
+| FK deptHeadUserId |  - 1:1
+| FK currentEmployees| - 1:M
+
+
++-------------------+
+|      Project      |
++-------------------+
+| PK projectId      |
+| projectName       |
+| description       |
+| FK projectHeadId  | - M:1
+| Fk list<sdes>     | - M:M
+| created at        |
++-------------------+

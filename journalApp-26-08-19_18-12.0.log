@@ -1,0 +1,7 @@
+26-08-19 18:12:00.440 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729 
+26-08-19 18:12:00.496 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"] 
+26-08-19 18:12:00.590 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/' 
+26-08-19 18:12:00.620 [restartedMain] INFO  c.e.m.EmployeeManagementSystemApplication - Started EmployeeManagementSystemApplication in 25.3 seconds (process running for 27.209) 
+26-08-19 18:12:04.202 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet' 
+26-08-19 18:12:04.203 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet' 
+26-08-19 18:12:04.204 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms 
