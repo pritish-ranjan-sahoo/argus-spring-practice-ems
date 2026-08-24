@@ -50,8 +50,8 @@ public class UserServiceImpl implements UserService {
         }
         user = modelMapper.map(newUser, UserEntity.class);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        user.getRoles().add(RoleType.HR);
-//        user.getRoles().addAll(Set.of(RoleType.USER, RoleType.ADMIN));
+//        user.getRoles().add(RoleType.HR);
+        user.getRoles().addAll(Set.of(RoleType.USER, RoleType.ADMIN));
         DeptEntity de = deptEntityRepository.findById(newUser.getDeptId()).orElseThrow(() -> new BadCredentialsException("DeptId: "+newUser.getDeptId()));
         user.setCurrentDept(de);
         user = userEntityRepository.save(user);

@@ -11,7 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 @Slf4j
 public class AdminController {
-    @GetMapping
+    
+    @GetMapping("/get")
     public String get(){
         return "admin controller running";
     }

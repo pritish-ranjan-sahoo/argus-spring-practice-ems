@@ -3,6 +3,7 @@ package com.employee.management.filters;
 import com.employee.management.entity.UserEntity;
 import com.employee.management.reposiratory.UserEntityRepository;
 import com.employee.management.utils.JwtUtil;
+import com.employee.management.utils.RolePermissionMapping;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -40,7 +41,7 @@ public class JwtFilter extends OncePerRequestFilter {
             if(username!=null && SecurityContextHolder.getContext().getAuthentication()==null){
                 UserEntity principle = userEntityRepository.findByUsername(username).orElseThrow();
                 UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken
-                        = new UsernamePasswordAuthenticationToken(principle.getUsername(),null,null);
+                        = new UsernamePasswordAuthenticationToken(principle.getUsername(),null, RolePermissionMapping.getAllAuthorities(principle.getRoles())); //RolePermissionMapping.getAllAuthorities(principle.getRoles())
                 SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
             }
             filterChain.doFilter(request,response);
